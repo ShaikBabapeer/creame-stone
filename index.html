@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cream Stone | Proddatur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #ff4785;
+            --primary-light: #ff7eb3;
+            --secondary: #ff758c;
+            --bg-color: #fff5f7;
+            --text-dark: #2d3436;
+            --text-light: #ffffff;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Pacifico', cursive;
+            font-weight: normal;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 133, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 71, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 133, 0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        nav .logo {
+            font-size: 28px;
+            color: var(--primary);
+            text-decoration: none;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,126,179,0.9) 0%, rgba(255,117,140,0.9) 100%), url('https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--text-light);
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            z-index: 2;
+            max-width: 600px;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background-color: var(--text-light);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        /* Digital Menu Section */
+        .menu {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .menu-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-category-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .category-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-light);
+            transition: transform 0.5s ease;
+        }
+
+        .menu-category-card:hover .category-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            background: white;
+            z-index: 1; /* Keeps content above scaled image */
+        }
+
+        .menu-category-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px dashed #ffe0e9;
+            padding-bottom: 10px;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 0.95rem;
+        }
+
+        .menu-list li:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #444;
+            line-height: 1.3;
+            padding-right: 15px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--bg-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .contact-info strong {
+            color: var(--text-dark);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Make iframe completely responsive */
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            display: block;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #2d3436;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                margin-top: 60px; /* offset for taller nav */
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .menu {
+                padding: 120px 15px 60px 15px; /* Extra top padding for mobile nav */
+            }
+
+            .menu-title {
+                font-size: 2.8rem;
+            }
+
+            .contact h2 {
+                font-size: 2.5rem;
+            }
+
+            .contact-container {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Cream Stone</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#contact">Visit Us</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1 class="fade-in">Welcome to Cream Stone</h1>
+        <p class="fade-in">The sweetest destination in Proddatur. Handcrafted, premium ice cream made to melt your heart.</p>
+        <a href="#menu" class="btn fade-in">Explore Our Menu</a>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2 class="menu-title fade-in">Our Delicious Menu</h2>
+        <p class="menu-subtitle fade-in">Crafted with love, served with joy.</p>
+        
+        <div class="menu-grid">
+            
+            <div class="menu-category-card fade-in">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chocolate Ice Cream" class="category-img">
+                <div class="card-content">
+                    <h3>Chocolate Wonders</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Oreo Shot</span> <span class="item-price">₹110 / 160</span></li>
+                        <li><span class="item-name">Koffee Craze</span> <span class="item-price">₹125 / 175</span></li>
+                        <li><span class="item-name">Chocoholics</span> <span class="item-price">₹125 / 175</span></li>
+                        <li><span class="item-name">Willy Wonka</span> <span class="item-price">₹125 / 175</span></li>
+                        <li><span class="item-name">Crunchy Choco</span> <span class="item-price">₹130 / 180</span></li>
+                        <li><span class="item-name">Choco Strawberry</span> <span class="item-price">₹130 / 180</span></li>
+                        <li><span class="item-name">La Ferrero</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Lotus Biscoff</span> <span class="item-price">₹160 / 220</span></li>
+                        <li><span class="item-name">Hazel Hunt</span> <span class="item-price">₹160</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="menu-category-card fade-in">
+                <img src="https://images.unsplash.com/photo-1549395156-e0c1fe6fc7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fruit Ice Cream" class="category-img">
+                <div class="card-content">
+                    <h3>Fruit Concepts</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Fruit Exotica</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Litchi Lake</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Fresh Fruits & Nuts</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Fruit Overload</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Kala Jamun</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Chatpata Guava</span> <span class="item-price">₹130 / 175</span></li>
+                        <li><span class="item-name">Sitaphal Creation</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Mamba Yaya (mini)</span> <span class="item-price">₹90</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="menu-category-card fade-in">
+                <img src="https://www.sugardishme.com/wp-content/uploads/2019/09/Homemade-Brownie-Sundae-with-Nuts.jpg" alt="Sundaes & Brownies" class="category-img">
+                <div class="card-content">
+                    <h3>Sundaes & Brownies</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Death by chocolate</span> <span class="item-price">₹190</span></li>
+                        <li><span class="item-name">Nutty Death by choco</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Chocolate Overdose</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Sizzling Brownie</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Devils Brownie</span> <span class="item-price">₹115 / 165</span></li>
+                        <li><span class="item-name">Brownie Break</span> <span class="item-price">₹115 / 165</span></li>
+                        <li><span class="item-name">Nutella Brownie</span> <span class="item-price">₹125 / 175</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="menu-category-card fade-in">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ice Cream Cake" class="category-img">
+                <div class="card-content">
+                    <h3>Ice Cream Cakes</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Blueberry Cake</span> <span class="item-price">₹550</span></li>
+                        <li><span class="item-name">Nutella Crunch Cake</span> <span class="item-price">₹650</span></li>
+                        <li><span class="item-name">Lotus Biscoff Cake</span> <span class="item-price">₹650</span></li>
+                        <li><span class="item-name">Black Forest Cake</span> <span class="item-price">₹600</span></li>
+                        <li><span class="item-name">Chocolate Cake</span> <span class="item-price">₹600</span></li>
+                        <li><span class="item-name">Ferrero Rocher Cake</span> <span class="item-price">₹750</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="menu-category-card fade-in">
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Milkshake" class="category-img">
+                <div class="card-content">
+                    <h3>Thick Shakes</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Sitaphal</span> <span class="item-price">₹160</span></li>
+                        <li><span class="item-name">Belgium Dark Choco</span> <span class="item-price">₹160</span></li>
+                        <li><span class="item-name">Ferrero Delight</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Nutella Brownie Blast</span> <span class="item-price">₹180</span></li>
+                        <li><span class="item-name">Strawberry Shake</span> <span class="item-price">₹160</span></li>
+                        <li><span class="item-name">Cafe Frappe</span> <span class="item-price">₹160</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="menu-category-card fade-in">
+                <img src=https://www.shutterstock.com/image-photo/dark-chocolate-roasted-caramel-600nw-2551504433.jpg alt="Vanilla Ice Cream" class="category-img">
+                <div class="card-content">
+                    <h3>Sugar Free & Value</h3>
+                    <ul class="menu-list">
+                        <li><span class="item-name">Sugar Free Vanilla</span> <span class="item-price">₹70</span></li>
+                        <li><span class="item-name">Sugar Free Chocolate</span> <span class="item-price">₹80</span></li>
+                        <li><span class="item-name">Sugar Free Caramel</span> <span class="item-price">₹80</span></li>
+                        <li><span class="item-name">Diet Delight (mini)</span> <span class="item-price">₹90</span></li>
+                        <li><span class="item-name">Choco Vanilla (Double)</span> <span class="item-price">₹90</span></li>
+                        <li><span class="item-name">Dark Caramel (Double)</span> <span class="item-price">₹100</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container fade-in">
+            <h2>Find Us in Proddatur</h2>
+            <div class="contact-info">
+                <p>📍 <strong>Location:</strong> Proddatur</p>
+                <p>📞 <strong>Phone:</strong> <a href="tel:9071727344" style="color: var(--primary); text-decoration: none; font-weight: bold;">+91 9071727344</a></p>
+            </div>
+            
+            <div class="map-container fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3858.239409533303!2d78.55039699999999!3d14.755537499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb4796e50e0b665%3A0x48687989bcaf36e3!2sCream%20Stone!5e0!3m2!1sen!2sin!4v1772966988806!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Cream Stone Proddatur. All Sweet Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
